@@ -1,0 +1,11 @@
+from django.urls import path
+from public import views
+from django.conf import settings
+from django.conf.urls.static import static
+urlpatterns = [
+    path('',views.portpholio,name='portpholio'),
+    path('messages/',views.messages,name='messages'),
+    path('view_projects/<int:id>/',views.view_projects,name='view_projects')
+]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
